@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('head') %>
+    <title>ozel.im | Register</title>
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <div class="logo"><a href="/">user@ozel.im:~$</a></div>
+            <ul>
+                <li><a href="/login">login</a></li>
+                <li><a href="/register">register</a></li>
+            </ul>
+        </nav>
+
+        <div class="auth-card" style="max-width:400px; margin:50px auto; border:1px solid #333; padding:20px;">
+            <h3>NEW_USER_ENTRY</h3>
+
+            <% if (typeof error !== 'undefined') { %>
+                <div style="color:#ff3333; margin-bottom:10px; text-align:center;"><%= error %></div>
+            <% } %>
+
+            <form action="/register" method="POST">
+                <label>INVITE_KEY</label>
+                <input type="text" name="invite" placeholder="XXXX-XXXX-XXXX" required>
+                <label>USERNAME</label>
+                <input type="text" name="username" required>
+                <label>PASSWORD</label>
+                <input type="password" name="password" required>
+
+                <div style="font-size:11px; color:#666; margin-top:15px; text-align:center;">
+                    by clicking register, you agree to our 
+                    <a href="/tos" style="color:#999;">Terms of Service</a>.
+                </div>
+
+                <button style="width:100%; margin-top:10px;">REGISTER</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

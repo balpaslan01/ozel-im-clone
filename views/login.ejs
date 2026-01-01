@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('head') %>
+    <title>ozel.im | Login</title>
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <div class="logo"><a href="/">user@ozel.im:~$</a></div>
+            <ul>
+                <li><a href="/login">login</a></li>
+                <li><a href="/register">register</a></li>
+            </ul>
+        </nav>
+
+        <div class="auth-card" style="max-width:400px; margin:50px auto; border:1px solid #333; padding:20px;">
+            <h3>AUTH_REQUIRED</h3>
+
+            <% if (typeof error !== 'undefined') { %>
+                <div style="color:#ff3333; margin-bottom:10px; text-align:center;"><%= error %></div>
+            <% } %>
+
+            <form action="/login" method="POST">
+                <label>USERNAME</label>
+                <input type="text" name="username" required autofocus>
+                <label>PASSWORD</label>
+                <input type="password" name="password" required>
+                <button style="width:100%; margin-top:10px;">LOGIN</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

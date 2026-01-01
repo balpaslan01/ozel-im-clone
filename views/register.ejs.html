@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <script disable-devtool-auto src='https://cdn.jsdelivr.net/npm/disable-devtool'></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/favicon.png" type="image/png">
+    <title>ozel.im | Register</title>
+
+    <script src="/socket.io/socket.io.js"></script>
+
+    <style>
+        /* Aynı CSS login ile tamamen aynı */
+        * { box-sizing: border-box; }
+        body {
+            background-color: #050505;
+            color: #cccccc;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 14px;
+            margin: 0;
+            padding: 0;
+            line-height: 1.5;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        a { color: #ffffff; text-decoration: underline; }
+        a:hover { background-color: #ffffff; color: #000000; text-decoration: none; }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+
+        * { scrollbar-width: thin; scrollbar-color: #333 #050505; }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #050505; border-left: 1px solid #111; }
+        ::-webkit-scrollbar-thumb { background-color: #222; border: 1px solid #000; }
+        ::-webkit-scrollbar-thumb:hover { background-color: #444; cursor: grab; }
+        ::-webkit-scrollbar-corner { background: #050505; }
+
+        nav {
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+        .logo a { font-weight: bold; font-size: 16px; text-decoration: none; }
+        nav ul { list-style: none; padding: 0; margin: 0; display: flex; gap: 15px; }
+        nav ul li a { text-decoration: none; }
+        nav ul li a::before { content: "[ "; color: #555; }
+        nav ul li a::after { content: " ]"; color: #555; }
+
+        input {
+            background: #000;
+            color: #fff;
+            border: 1px solid #444;
+            padding: 8px;
+            font-family: inherit;
+            width: 100%;
+            margin-bottom: 10px;
+            outline: none;
+            border-radius: 0;
+        }
+        input:focus { border-color: #fff; }
+        label { display: block; color: #888; margin-bottom: 5px; font-size: 12px; }
+
+        button {
+            background: #000;
+            color: #fff;
+            border: 1px solid #fff;
+            padding: 8px 15px;
+            font-family: inherit;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-weight: bold;
+            border-radius: 0;
+            width: 100%;
+            margin-top: 10px;
+        }
+        button:hover { background: #fff; color: #000; }
+
+        .auth-card {
+            max-width: 400px;
+            margin: 50px auto;
+            border: 1px solid #333;
+            padding: 20px;
+        }
+        .auth-card h3 {
+            color: #fff;
+            margin-top: 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 16px;
+        }
+        .auth-card h3::before { content: "> "; color: #555; }
+
+        .tos-note {
+            font-size: 11px;
+            color: #666;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .sys-banner {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 1px solid;
+            position: relative;
+            overflow: hidden;
+        }
+        .sys-banner.danger { background: #2a0000; color: #ff3333; border-color: #ff3333; animation: pulse-red 2s infinite; }
+        .sys-banner.warning { background: #2a2a00; color: #ffff33; border-color: #ffff33; }
+        .sys-banner.success { background: #002a00; color: #33ff33; border-color: #33ff33; }
+        .sys-banner.info { background: #00112a; color: #33ccff; border-color: #33ccff; }
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 5px #ff333355; }
+            50% { box-shadow: 0 0 15px #ff3333aa; }
+            100% { box-shadow: 0 0 5px #ff333355; }
+        }
+
+        * { -webkit-user-drag: none; }
+    </style>
+
+    <script>
+        document.addEventListener("dragstart", e => e.preventDefault());
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <div class="logo"><a href="/"><span class="__cf_email__" data-cfemail="12203d3d26123d28373e7c3b3f">[email&#160;protected]</span>:~$</a></div>
+            <ul>
+                <li><a href="/login">login</a></li>
+                <li><a href="/register">register</a></li>
+            </ul>
+        </nav>
+
+        <div class="auth-card">
+            <h3>NEW_USER_ENTRY</h3>
+            <form action="/register" method="POST">
+                <label>INVITE_KEY</label>
+                <input type="text" name="invite" placeholder="XXXX-XXXX-XXXX" required>
+                <label>USERNAME</label>
+                <input type="text" name="username" required>
+                <label>PASSWORD</label>
+                <input type="password" name="password" required>
+
+                <div class="tos-note">
+                    by clicking register, you agree to our 
+                    <a href="/tos" target="_blank" style="color: #999; text-decoration: underline;">Terms of Service</a>.
+                </div>
+
+                <button>REGISTER</button>
+            </form>
+        </div>
+    </div>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
+    <script defer src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon='{"version":"2024.11.0","token":"515b469e89d94e78ab64d3e90ad69b91","r":1}' crossorigin="anonymous"></script>
+</body>
+</html>

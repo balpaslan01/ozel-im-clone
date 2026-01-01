@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('head') %>
+    <title>ozel.im | Private Cloud</title>
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <div class="logo"><a href="/">user@ozel.im:~$</a></div>
+            <ul>
+                <li><a href="/login">login</a></li>
+                <li><a href="/register">register</a></li>
+            </ul>
+        </nav>
+
+        <div class="terminal-center">
+            <h1>ozel.im</h1>
+            <p>secure. anonymous. invite_only.</p>
+
+            <div style="display:flex; gap:20px; justify-content:center; flex-wrap: wrap;">
+                <div class="stat-block">
+                    <div style="color:#666; font-size:12px;">Filesystem Usage</div>
+                    <div style="font-size:24px; color:#fff; margin-top:5px;">457.38 GB</div>
+                </div>
+
+                <div class="stat-block">
+                    <div style="color:#666; font-size:12px;">Latest Signal</div>
+                    <div style="display:flex; align-items:center; justify-content:center; gap:10px; margin-top:5px;">
+                        <img src="https://files.ozel.im/avatar_19_qhjgx.jpg" style="width:30px; height:30px; border-radius:50%; object-fit:cover; border:1px solid #333;">
+                        <div style="font-size:24px; color:#fff;"><a href="/l" style="text-decoration:none; color:#fff;">l</a></div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 30px; border: 1px dashed #444; padding: 15px; max-width: 400px; display: inline-block;">
+                <div style="font-size: 12px; color: #888; margin-bottom: 5px;">> COMMUNITY_ACCESS</div>
+                <p style="font-size: 13px; margin-bottom: 10px;">Want to join? Join our Discord for a chance to obtain an invite key.</p>
+                <a href="https://discord.gg/eur" target="_blank"><button style="border-color: #5865F2; color: #5865F2;">[ JOIN DISCORD ]</button></a>
+            </div>
+
+            <div style="margin-top: 30px;">
+                <a href="/login"><button>[ LOGIN ]</button></a>
+                <a href="/register"><button>[ REDEEM KEY ]</button></a>
+            </div>
+
+            <div style="margin-top: 20px;">
+                <a href="/about" style="font-size: 12px; color: #666;">[ ABOUT ]</a>
+                <a href="https://status.ozel.im" style="font-size: 12px; color: #666;">[ STATUS ]</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

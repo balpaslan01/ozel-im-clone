@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('head') %>
+    <title>ozel.im | <%= username %></title>
+    <style>
+        /* Orijinal ozel.im dashboard havası - sade terminal */
+        .dash-header {
+            text-align: center;
+            margin: 60px 0 50px 0;
+            border-bottom: 1px solid #333;
+            padding-bottom: 20px;
+        }
+        .dash-header h1 {
+            color: #fff;
+            font-size: 32px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 0;
+        }
+        .dash-header p {
+            color: #888;
+            font-size: 14px;
+            margin: 10px 0 0 0;
+            text-transform: uppercase;
+        }
+
+        .upload-box {
+            max-width: 600px;
+            margin: 0 auto 60px auto;
+            border: 1px dashed #444;
+            padding: 30px;
+            text-align: center;
+        }
+        .upload-box:hover {
+            border-color: #fff;
+        }
+        .upload-box input[type="file"] {
+            color: #ccc;
+            margin: 15px 0;
+            width: 100%;
+        }
+        .visibility-options {
+            margin: 15px 0;
+            font-size: 13px;
+            color: #888;
+        }
+
+        .file-dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .file-card {
+            position: relative;
+            aspect-ratio: 1;
+            background: #000;
+            border: 1px solid #333;
+            overflow: hidden;
+            transition: border-color 0.3s ease;
+        }
+        .file-card.is-public {
+            border-color: #fff;
+        }
+        .file-card.is-private {
+            border-style: dashed;
+            border-color: #444;
+        }
+        .file-card:hover {
+            border-color: #fff;
+        }
+
+        .file-preview-area {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #050505;
+        }
+        .file-preview-area img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .file-icon {
+            font-size: 40px;
+            color: #555;
+            font-weight: bold;
+        }
+
+        .file-overlay {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            padding: 15px;
+            text-align: center;
+        }
+        .file-card:hover .file-overlay {
+            opacity: 1;
+        }
+
+        .file-name {
+            color: #fff;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 8px;
+            word-break: break-all;
+        }
+        .file-meta {
+            color: #aaa;
+            font-size: 12px;
+            margin-bottom: 20px;
+        }
+        .file-actions a {
+            display: inline-block;
+            padding: 8px 16px;
+            border: 1px solid #fff;
+            color: #fff;
+            text-decoration: none;
+            font-size: 12px;
+            text-transform: uppercase;
+            margin: 5px;
+            transition: all 0.3s;
+        }
+        .file-actions a:hover {
+            background: #fff;
+            color: #000;
+        }
+
+        .no-files {
+            grid-column: 1 / -1;
+            text-align: center;
+            color: #666;
+            font-size: 18px;
+            padding: 80px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <div class="logo"><a href="/dashboard"><%= username %>@ozel.im:~$</a></div>
+            <ul>
+                <li><a href="/dashboard">files</a></li>
+                <li><a href="/logout">logout</a></li>
+            </ul>
+        </nav>
+
+        <div class="dash-header">
+            <h1>WELCOME BACK</h1>
+            <p>> SYSTEM STATUS: ONLINE • TOTAL STORAGE USED: <%= totalStorage %></p>
+        </div>
+
+        <!-- Upload -->
+        <div class="upload-box">
+            <h3 style="color:#fff; margin-top:0; text-transform:uppercase;">UPLOAD NEW FILE</h3>
+            <form action="/upload" method="POST" enctype="multipart/form-data">
+                <input type="file" name="file" required>
+                <div class="visibility-options">
+                    <label><input type="radio" name="visibility" value="public" checked> PUBLIC</label> &nbsp;&nbsp;&nbsp;
+                    <label><input type="radio" name="visibility" value="private"> PRIVATE</label>
+                </div>
+                <button style="width:100%; padding:12px; margin-top:15px;">UPLOAD</button>
+            </form>
+        </div>
+
+        <!-- Files -->
+        <div class="file-dashboard-grid">
+            <% if (files.length === 0) { %>
+                <div class="no-files">
+                    <p>NO FILES UPLOADED YET</p>
+                    <p style="color:#555; font-size:14px;">Start uploading to fill your private cloud.</p>
+                </div>
+            <% } else { %>
+                <% files.forEach(file => { %>
+                    <div class="file-card <%= file.isPublic ? 'is-public' : 'is-private' %>">
+                        <div class="file-preview-area">
+                            <% if (file.path.match(/\.(jpg|jpeg|png|gif|webp|bmp)$/i)) { %>
+                                <img src="<%= file.path %>" alt="<%= file.name %>">
+                            <% } else { %>
+                                <div class="file-icon">FILE</div>
+                            <% } %>
+                        </div>
+                        <div class="file-overlay">
+                            <div class="file-name"><%= file.name %></div>
+                            <div class="file-meta"><%= (file.size / 1024 / 1024).toFixed(2) %> MB • <%= file.isPublic ? 'PUBLIC' : 'PRIVATE' %></div>
+                            <div class="file-actions">
+                                <a href="<%= file.path %>" target="_blank">VIEW</a>
+                                <a href="<%= file.path %>" download>DOWNLOAD</a>
+                            </div>
+                        </div>
+                    </div>
+                <% }) %>
+            <% } %>
+        </div>
+    </div>
+</body>
+</html>
